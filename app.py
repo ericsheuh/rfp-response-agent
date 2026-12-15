@@ -90,7 +90,8 @@ STEPS = {1: "Add RFP", 2: "Add Knowledge Base", 3: "Draft Responses", 4: "Result
 DRIVE_LOGO = ("https://fonts.gstatic.com/s/i/productlogos/drive_2020q4/v8/web-64dp/"
               "logo_drive_2020q4_color_2x_web_64dp.png")
 st.markdown("<style>" + "".join(
-    f".st-key-{k} label[data-baseweb='radio']:nth-of-type(3) [data-testid='stMarkdownContainer'] p::before"
+    f".st-key-{k} label[data-baseweb='radio']:nth-of-type(3) [data-testid='stMarkdownContainer'] p::before,"
+    f".st-key-{k} [data-testid='stRadioGroup'] > :nth-child(3) [data-testid='stMarkdownContainer'] p::before"
     f"{{content:'';display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px;"
     f"background:url('{DRIVE_LOGO}') center/contain no-repeat}}" for k in ("rfp_radio", "kb_radio")) + "</style>",
     unsafe_allow_html=True)

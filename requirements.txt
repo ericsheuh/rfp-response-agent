@@ -2,7 +2,7 @@ anthropic>=0.75
 openpyxl>=3.1
 python-docx>=1.1
 python-dotenv>=1.0
-streamlit>=1.50
+streamlit==1.50.0  # pinned: the theme CSS targets this version's page structure
 pandas>=2.2
 gspread>=6.0
 google-auth-oauthlib>=1.2

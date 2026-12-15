@@ -1,0 +1,3 @@
+[theme]
+# Always light: the AOL theme is designed for it, and dark mode would leak into widgets
+base = "light"
