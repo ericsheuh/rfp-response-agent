@@ -148,9 +148,10 @@ PICKER_KEY = picker_api_key(_secrets())
 def signin_link(note: str):
     """Sign in with Google link that brings the user back to the same step and options."""
     extra = f"rfp={ss.rfp_sel}|kb={ss.kb_sel}|step={ss.step}"
-    # target=_top so Google's page opens in the full window (it refuses to load inside a frame)
-    st.markdown(f'<a href="{authorization_url(oauth_cfg, extra)}" target="_top"><b>Sign in with Google</b></a>',
-                unsafe_allow_html=True)
+    # A new tab: Google's page refuses to load inside a frame, and Streamlit Cloud's frame may not
+    # navigate the whole window. After sign-in Google returns to the app in that tab, same step and options.
+    st.markdown(f'<a href="{authorization_url(oauth_cfg, extra)}" target="_blank" rel="opener"><b>Sign in with '
+                'Google</b></a> <span style="font-size:0.85em">(opens in a new tab)</span>', unsafe_allow_html=True)
     st.caption(note)
 
 
