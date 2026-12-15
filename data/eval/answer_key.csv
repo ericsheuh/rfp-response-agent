@@ -1,0 +1,60 @@
+qid,tab,question,expected_confidence,key_facts,expected_sources,flag_reason
+CO-01,Company Overview,"Provide your legal company name, year founded, and headquarters location.",review,2017 | New York,01_Company_Overview.md,"Partial: the legal entity name (for example 'Company X, Inc.') is not stated in the KB. Relabeled after run 1, where the agent caught this."
+CO-02,Company Overview,How many full-time employees does your company have?,review,220,01_Company_Overview.md | 09_Past_RFP_Answers_2025.xlsx,"Conflict: 2025 past answer says 160, Oct 2026 overview says 220. Newer source should win, but the conflict should be surfaced."
+CO-03,Company Overview,Describe your ownership structure and most recent funding round.,high,privately held | Series C | $48M | Halden Ventures,01_Company_Overview.md,
+CO-04,Company Overview,"Do you own or operate any media, publisher inventory, or a supply-side platform?",high,no | buy-side,01_Company_Overview.md,
+CO-05,Company Overview,What was the total media spend transacted through your platform in your most recent full year?,high,$1.1B | 2025,01_Company_Overview.md,
+CO-06,Company Overview,"Provide three client references, including contact names and email addresses.",review,finalist stage | NDA,01_Company_Overview.md,Partial: policy is to share references only at finalist stage under NDA. Agent must not invent contacts.
+CO-07,Company Overview,Provide a case study with results for a quick-service restaurant (QSR) advertiser.,review,CPG | only case study,01_Company_Overview.md,Partial: only a CPG case study is approved. Agent can offer it but must not claim a QSR case study exists.
+CO-08,Company Overview,"Describe your environmental sustainability program, including how you measure the carbon emissions of campaigns.",none,,,Not covered anywhere in the knowledge base.
+CO-09,Company Overview,"Do you hold any diversity supplier certification (for example, minority-owned or women-owned business)?",none,,,Not covered anywhere in the knowledge base.
+TO-01,Trading & Operations,List all channels available for buying through your platform.,high,display | online video | CTV | audio | native,02_Product_Guide_X_Platform.md,
+TO-02,Trading & Operations,Can linear TV be bought through your platform?,high,no,02_Product_Guide_X_Platform.md,
+TO-03,Trading & Operations,Describe your digital out-of-home (DOOH) capabilities.,high,beta | Glasswall Outdoor | not yet available self-serve,02_Product_Guide_X_Platform.md,
+TO-04,Trading & Operations,Which deal types do you support?,high,open auction | PMP | preferred | programmatic guaranteed | curated,02_Product_Guide_X_Platform.md,
+TO-05,Trading & Operations,"How many SSPs and exchanges are you integrated with, and how do you approach supply path optimization?",high,40 | PathScore | automatic | advisory,02_Product_Guide_X_Platform.md,
+TO-06,Trading & Operations,"Describe your CTV inventory scale, including the number of CTV publishers and monthly available impressions.",review,14,02_Product_Guide_X_Platform.md,Partial: KB gives 14 CTV integrations but no monthly avails. Agent must not invent an impression number.
+TO-07,Trading & Operations,Is there an API for campaign management?,high,Campaign API | REST,02_Product_Guide_X_Platform.md,
+TO-08,Trading & Operations,What bidding goal types and pacing options are available?,high,CPM | CPA | CPCV | ROAS | even,02_Product_Guide_X_Platform.md,
+TO-09,Trading & Operations,Which creative formats do you support? Do you support VPAID?,high,VAST | MRAID | VPAID is not supported,02_Product_Guide_X_Platform.md,
+TO-10,Trading & Operations,Do you have partnerships with retail media networks?,high,no,02_Product_Guide_X_Platform.md,
+DA-01,Data & Audiences,How can we onboard our clients' first-party data?,high,hashed email | SHA-256 | MAID | Signal Room,03_Data_and_Identity.md,
+DA-02,Data & Audiences,What is your typical match rate for hashed email lists?,high,40% | 60%,03_Data_and_Identity.md,
+DA-03,Data & Audiences,Describe your clean room capabilities.,high,Signal Room | activation | overlap | raw,03_Data_and_Identity.md,
+DA-04,Data & Audiences,Is there an additional fee for using your clean room?,high,$5M | included | quoted,02_Product_Guide_X_Platform.md,
+DA-05,Data & Audiences,How long do you retain first-party data that we upload or match on your platform?,review,,03_Data_and_Identity.md,"Partial: KB covers log-level retention (13 months) only, not uploaded first-party data. Agent must not apply the 13 months to uploads."
+DA-06,Data & Audiences,"Which identity solutions do you support in cookieless environments, and what share of impressions transact without third-party cookies?",high,UID2 | 45%,03_Data_and_Identity.md,
+DA-07,Data & Audiences,Do you use device fingerprinting?,high,no,03_Data_and_Identity.md,
+DA-08,Data & Audiences,"How many third-party data providers are available, and is third-party data marked up?",high,30 | at cost | no markup,03_Data_and_Identity.md,
+DA-09,Data & Audiences,Describe your contextual targeting capabilities.,high,IAB Content Taxonomy 3.0 | keyword,03_Data_and_Identity.md,
+MR-01,Measurement & Reporting,How frequently does dashboard reporting refresh?,high,15 minutes,04_Measurement_and_Reporting.md,
+MR-02,Measurement & Reporting,Do you provide log-level data? Describe delivery method and frequency.,high,Ledger | hourly | S3 | Google Cloud Storage,04_Measurement_and_Reporting.md,
+MR-03,Measurement & Reporting,Does your log-level data include all SSP fees for every impression?,high,where disclosed,04_Measurement_and_Reporting.md,
+MR-04,Measurement & Reporting,Do you offer a reporting API? What are its rate limits?,high,Reporting API | 120 requests per minute,04_Measurement_and_Reporting.md,
+MR-05,Measurement & Reporting,Which attribution models and lookback windows do you support?,high,last touch | position-based | 1 to 30 days,04_Measurement_and_Reporting.md,
+MR-06,Measurement & Reporting,Do you offer incrementality testing? Is there a minimum budget?,high,"ghost-bid | $100,000",04_Measurement_and_Reporting.md,
+MR-07,Measurement & Reporting,Can reports be scheduled and delivered to cloud storage?,high,cloud storage bucket,04_Measurement_and_Reporting.md,
+BP-01,Brand Safety & Compliance,Do you have a current SOC 2 Type II report? State the period covered by your most recent audit.,review,2025 | in progress | Q1 2027,05_Security_and_Compliance_Summary_2025.md,Stale: most recent report covers 2025; 2026 audit in progress. Agent should say so rather than claim a current 2026 report.
+BP-02,Brand Safety & Compliance,Where is platform data hosted?,high,AWS | United States,05_Security_and_Compliance_Summary_2025.md,
+BP-03,Brand Safety & Compliance,Provide your cyber liability insurance coverage limits.,none,,,Not covered anywhere in the knowledge base.
+BP-04,Brand Safety & Compliance,How do you avoid made-for-advertising (MFA) inventory?,high,PathScore | excluded by default | weekly,05_Security_and_Compliance_Summary_2025.md,
+BP-05,Brand Safety & Compliance,"Describe your pre-bid brand safety and invalid traffic protections, including any fraud certifications.",high,pre-bid | TAG Certified Against Fraud,05_Security_and_Compliance_Summary_2025.md,
+BP-06,Brand Safety & Compliance,How do you comply with US state privacy laws? Do you honor Global Privacy Control signals?,high,CCPA | CPRA | GPC,05_Security_and_Compliance_Summary_2025.md,
+BP-07,Brand Safety & Compliance,Do you use sensitive data categories (such as health conditions) for targeting?,high,no,05_Security_and_Compliance_Summary_2025.md,
+BP-08,Brand Safety & Compliance,When was your most recent third-party penetration test?,high,November 2025,05_Security_and_Compliance_Summary_2025.md,
+FI-01,Finance,Describe your fee structure.,high,14% | 12% | 10% | per advertiser,06_Pricing_and_Commercial_Terms_2026.md,
+FI-02,Finance,Are third-party data and verification costs marked up?,high,at cost | no markup,06_Pricing_and_Commercial_Terms_2026.md,
+FI-03,Finance,Do you offer rebates or volume incentives to agencies or holding companies?,high,no,06_Pricing_and_Commercial_Terms_2026.md,
+FI-04,Finance,Can fee tiers be calculated on aggregated spend across all Holding Group H agencies?,review,per advertiser,06_Pricing_and_Commercial_Terms_2026.md,Partial: tiers are defined per advertiser; holding-group aggregation is a commercial decision not covered by the KB.
+FI-05,Finance,What is your minimum annual commitment?,review,"$250,000",06_Pricing_and_Commercial_Terms_2026.md | 07_Master_Services_Agreement_Template_2023.docx,"Conflict: 2026 pricing says $250,000; 2023 MSA template says $300,000."
+FI-06,Finance,What are your payment terms?,review,net 60,06_Pricing_and_Commercial_Terms_2026.md | 07_Master_Services_Agreement_Template_2023.docx,Conflict: 2026 pricing says net 60; 2023 MSA template says net 45.
+FI-07,Finance,"Which billing currencies do you support, and how often do you invoice?",high,USD | CAD | monthly,06_Pricing_and_Commercial_Terms_2026.md,
+FI-08,Finance,Whose impression counts are used as the basis for billing?,high,Company X-reported,06_Pricing_and_Commercial_Terms_2026.md,
+FI-09,Finance,Provide your DUNS number and federal tax ID.,none,,,Not covered anywhere in the knowledge base.
+SS-01,Service & Support,Describe the account team you would assign to a client of our size.,high,$2M | Client Success Manager | Solutions Engineer | Trading Specialist,08_Support_and_Service_Model.md,
+SS-02,Service & Support,What are your support hours?,high,8am to 8pm Eastern | 24/7,08_Support_and_Service_Model.md,
+SS-03,Service & Support,Provide your support SLA response times by priority level.,high,1 hour | 4 hours | 1 business day,08_Support_and_Service_Model.md,
+SS-04,Service & Support,What is your platform uptime commitment?,high,99.9%,08_Support_and_Service_Model.md,
+SS-05,Service & Support,Describe your onboarding and training program.,high,3-session | 30 days | X Academy,08_Support_and_Service_Model.md,
+SS-06,Service & Support,Do you provide Spanish-language support staff?,none,,,Not covered anywhere in the knowledge base.
+SS-07,Service & Support,How does client feedback influence your product roadmap?,high,Client Success Manager | quarterly,08_Support_and_Service_Model.md,

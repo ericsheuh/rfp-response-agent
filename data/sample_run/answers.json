@@ -1,0 +1,1051 @@
+[
+  {
+    "qid": "CO-01",
+    "tab": "Company Overview",
+    "question": "Provide your legal company name, year founded, and headquarters location.",
+    "answer": "Company X was founded in 2017 and is headquartered in New York, NY. The knowledge base does not state the full legal entity name (e.g., whether it is \"Company X, Inc.\"), so the legal name needs to be confirmed.",
+    "confidence": "review",
+    "reason": "Founding year and HQ are stated, but the legal company name is not in the knowledge base.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Founded: 2017",
+        "verified": true
+      },
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Headquarters: New York, NY",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "CO-02",
+    "tab": "Company Overview",
+    "question": "How many full-time employees does your company have?",
+    "answer": "Company X has 220 employees as of October 2026, across offices in New York, Chicago and Los Angeles.",
+    "confidence": "review",
+    "reason": "Company Overview (Oct 2026) says 220 employees; the 2025 past RFP answer said 160 full-time. I used the newer figure, but the overview does not specify full-time versus total.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Employees: 220 (as of October 2026)",
+        "verified": true
+      },
+      {
+        "source": "09_Past_RFP_Answers_2025.xlsx",
+        "quote": "Company X has 160 full-time employees across New York, Chicago and Los Angeles.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "CO-03",
+    "tab": "Company Overview",
+    "question": "Describe your ownership structure and most recent funding round.",
+    "answer": "Company X is privately held. Its most recent funding round was a $48M Series C closed in May 2023 and led by Halden Ventures. The company has been cash-flow positive since Q3 2025.",
+    "confidence": "high",
+    "reason": "Stated directly in the Company Overview.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Series C of $48M closed in May 2023, led by Halden Ventures.",
+        "verified": true
+      },
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Ownership: privately held",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "CO-04",
+    "tab": "Company Overview",
+    "question": "Do you own or operate any media, publisher inventory, or a supply-side platform?",
+    "answer": "No. Company X is an independent, buy-side-only DSP and does not own or operate media, publisher inventory, or a supply-side platform.",
+    "confidence": "high",
+    "reason": "Stated directly and consistent with prior approved answer.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "We do not own or operate media, publisher inventory, or a supply-side platform.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "CO-05",
+    "tab": "Company Overview",
+    "question": "What was the total media spend transacted through your platform in your most recent full year?",
+    "answer": "Approximately $1.1B in media spend was transacted through the Company X platform in 2025.",
+    "confidence": "high",
+    "reason": "Stated directly in the Company Overview.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Annual media spend transacted through the platform: approximately $1.1B (2025)",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "CO-06",
+    "tab": "Company Overview",
+    "question": "Provide three client references, including contact names and email addresses.",
+    "answer": "Company X provides client references, including a named contact at each reference client, to agencies that reach the finalist stage of an evaluation. References are shared under mutual NDA. We do not publish reference contact details in written RFP responses, so contact names and email addresses are not included here.",
+    "confidence": "review",
+    "reason": "Policy is stated, but the request for three references with contact details cannot be met in writing; a human should decide how to respond.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "We do not publish reference contact details in written RFP responses.",
+        "verified": true
+      },
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Company X provides client references to agencies that reach the finalist stage of an evaluation.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "CO-07",
+    "tab": "Company Overview",
+    "question": "Provide a case study with results for a quick-service restaurant (QSR) advertiser.",
+    "answer": "We do not have an approved QSR case study. Our only case study approved for external use is a national snack brand (CPG) in 2025: CPCV fell 22% versus the prior DSP setup, PathScore removed 31% of duplicate supply paths, and Ledger showed 100% of fees itemized at impression level.",
+    "confidence": "review",
+    "reason": "No QSR case study exists in the knowledge base; the only approved one is CPG, so a human should decide whether to offer it.",
+    "citations": [
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "This is the only case study currently approved for external use.",
+        "verified": true
+      },
+      {
+        "source": "01_Company_Overview.md",
+        "quote": "Cost per completed view (CPCV) fell 22% versus the prior DSP setup.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "CO-08",
+    "tab": "Company Overview",
+    "question": "Describe your environmental sustainability program, including how you measure the carbon emissions of campaigns.",
+    "answer": "",
+    "confidence": "none",
+    "reason": "The knowledge base has no information on a sustainability program or carbon measurement.",
+    "citations": [],
+    "model_confidence": "none"
+  },
+  {
+    "qid": "CO-09",
+    "tab": "Company Overview",
+    "question": "Do you hold any diversity supplier certification (for example, minority-owned or women-owned business)?",
+    "answer": "",
+    "confidence": "none",
+    "reason": "The knowledge base does not mention any diversity supplier certification.",
+    "citations": [],
+    "model_confidence": "none"
+  },
+  {
+    "qid": "TO-01",
+    "tab": "Trading & Operations",
+    "question": "List all channels available for buying through your platform.",
+    "answer": "X Platform buys display (desktop and mobile web, in-app), online video (instream and outstream), connected TV (CTV), audio (streaming audio and podcasts) and native from a single interface and campaign setup. Digital out-of-home is also available in beta through a single integration partner.",
+    "confidence": "high",
+    "reason": "Channel list stated directly in the Product Guide; DOOH beta noted.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "X Platform buys the following channels from a single interface and a single campaign setup:",
+        "verified": true
+      },
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "**Digital out-of-home (DOOH):** available in beta through a single integration partner, Glasswall Outdoor.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-02",
+    "tab": "Trading & Operations",
+    "question": "Can linear TV be bought through your platform?",
+    "answer": "No. Company X does not buy linear TV.",
+    "confidence": "high",
+    "reason": "Explicit no in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "**Linear TV:** Company X does not buy linear TV.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-03",
+    "tab": "Trading & Operations",
+    "question": "Describe your digital out-of-home (DOOH) capabilities.",
+    "answer": "Company X's DOOH capability is in beta and is available through a single integration partner, Glasswall Outdoor. DOOH campaigns are set up by the Company X trading team on the client's behalf and are not yet available self-serve.",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "DOOH campaigns are set up by the Company X trading team on the client's behalf and are not yet available self-serve.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-04",
+    "tab": "Trading & Operations",
+    "question": "Which deal types do you support?",
+    "answer": "X Platform supports open auction, private marketplaces (PMPs), preferred deals, programmatic guaranteed (PG), and curated deals delivered by deal ID. Deal IDs can be added in the UI, by bulk upload or through the Campaign API, and a shared deal library lets agency teams reuse approved deals across advertisers.",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Curated deals delivered by deal ID",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-05",
+    "tab": "Trading & Operations",
+    "question": "How many SSPs and exchanges are you integrated with, and how do you approach supply path optimization?",
+    "answer": "X Platform is integrated with more than 40 SSPs and exchanges. PathScore evaluates every supply path to the same impression and ranks paths on fees, win rate and historical quality. Traders can set PathScore to automatic (the platform chooses the best path) or advisory (the platform recommends, the trader decides).",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "X Platform is integrated with more than 40 SSPs and exchanges.",
+        "verified": true
+      },
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "PathScore evaluates every supply path to the same impression and ranks paths on fees, win rate and historical quality.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-06",
+    "tab": "Trading & Operations",
+    "question": "Describe your CTV inventory scale, including the number of CTV publishers and monthly available impressions.",
+    "answer": "CTV inventory is accessed through 14 SSP and direct publisher integrations. Supported CTV targeting includes household-level frequency capping, content genre, device type and app-level targeting. We do not have a figure for monthly available CTV impressions or a count of individual CTV publishers in our documentation.",
+    "confidence": "review",
+    "reason": "KB gives 14 SSP/direct integrations but no publisher count or monthly impressions; needs human input.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "CTV inventory is accessed through 14 SSP and direct publisher integrations.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "TO-07",
+    "tab": "Trading & Operations",
+    "question": "Is there an API for campaign management?",
+    "answer": "Yes. Company X offers a REST Campaign API for creating and managing campaigns, line items, creatives and deals. A REST Reporting API is also available for on-demand and scheduled report requests.",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide and Measurement doc.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "**Campaign API** (REST) for creating and managing campaigns, line items, creatives and deals",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-08",
+    "tab": "Trading & Operations",
+    "question": "What bidding goal types and pacing options are available?",
+    "answer": "X Platform supports CPM, CPC, CPA, CPCV and ROAS goal types. Pacing can be even or as-soon-as-possible, set at the campaign or line-item level.",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Goal types: CPM, CPC, CPA, CPCV and ROAS",
+        "verified": true
+      },
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Pacing: even or as-soon-as-possible, set at the campaign or line-item level",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-09",
+    "tab": "Trading & Operations",
+    "question": "Which creative formats do you support? Do you support VPAID?",
+    "answer": "Company X supports display (HTML5, static image), MRAID 3.0, VAST 4.0\u20134.2 video, native, and audio (VAST). No, VPAID is not supported.",
+    "confidence": "high",
+    "reason": "Stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Supported formats: display (HTML5, static image), MRAID 3.0, VAST 4.0\u20134.2 video, native, and audio (VAST)",
+        "verified": true
+      },
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "VPAID is not supported",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "TO-10",
+    "tab": "Trading & Operations",
+    "question": "Do you have partnerships with retail media networks?",
+    "answer": "No. Company X does not currently have retail media network partnerships.",
+    "confidence": "high",
+    "reason": "Explicit no in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "**Retail media networks:** Company X does not currently have retail media network partnerships.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-01",
+    "tab": "Data & Audiences",
+    "question": "How can we onboard our clients' first-party data?",
+    "answer": "Company X supports three ways to onboard first-party data: (1) uploading SHA-256 hashed email addresses through the UI or a secure SFTP drop, (2) uploading mobile advertising IDs (MAIDs), and (3) matching inside Signal Room, our clean room, without sharing raw records with Company X.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Match inside Signal Room, Company X's clean room, without sharing raw records with Company X",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-02",
+    "tab": "Data & Audiences",
+    "question": "What is your typical match rate for hashed email lists?",
+    "answer": "Hashed email uploads are matched against Company X's identity graph. Typical match rates for US consumer lists range from 40% to 60%, depending on list quality.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Typical match rates for US consumer lists range from 40% to 60%, depending on list quality.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-03",
+    "tab": "Data & Audiences",
+    "question": "Describe your clean room capabilities.",
+    "answer": "Signal Room is Company X's clean room. It lets an advertiser match its customer records with supply and data partners without either side seeing the other's raw data. Supported use cases are audience activation, overlap analysis and conversion matching for measurement. Raw advertiser records never leave the advertiser's environment, and only matched, aggregated outputs are returned.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Raw advertiser records never leave the advertiser's environment in the clean-room workflow; only matched, aggregated outputs are returned.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-04",
+    "tab": "Data & Audiences",
+    "question": "Is there an additional fee for using your clean room?",
+    "answer": "Signal Room is included at no extra platform fee for clients transacting more than $5M in media per year through Company X. For clients below that level, Signal Room pricing is quoted by the sales team.",
+    "confidence": "high",
+    "reason": "Conditional policy stated directly in the Product Guide.",
+    "citations": [
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Signal Room is included at no extra platform fee for clients transacting more than $5M in media per year through Company X.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-05",
+    "tab": "Data & Audiences",
+    "question": "How long do you retain first-party data that we upload or match on your platform?",
+    "answer": "Company X retains log-level impression data for 13 months, after which it is deleted. In the Signal Room clean-room workflow, raw advertiser records never leave the advertiser's environment. A specific retention period for uploaded first-party data (hashed emails, MAIDs) is not stated in our documentation.",
+    "confidence": "review",
+    "reason": "The knowledge base gives retention only for log-level impression data, not for uploaded or matched first-party data; the reviewer should confirm.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Log-level impression data is retained for 13 months, after which it is deleted.",
+        "verified": true
+      },
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Raw advertiser records never leave the advertiser's environment in the clean-room workflow; only matched, aggregated outputs are returned.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "DA-06",
+    "tab": "Data & Audiences",
+    "question": "Which identity solutions do you support in cookieless environments, and what share of impressions transact without third-party cookies?",
+    "answer": "Company X supports open, interoperable identifiers, including UID2, alongside contextual and first-party signals. In 2026, approximately 45% of impressions bought through X Platform were transacted without a third-party cookie.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "In 2026, approximately 45% of impressions bought through X Platform were transacted without a third-party cookie.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-07",
+    "tab": "Data & Audiences",
+    "question": "Do you use device fingerprinting?",
+    "answer": "No. Company X does not use device fingerprinting.",
+    "confidence": "high",
+    "reason": "Clear 'no' stated in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Company X does not use device fingerprinting.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-08",
+    "tab": "Data & Audiences",
+    "question": "How many third-party data providers are available, and is third-party data marked up?",
+    "answer": "Company X's data marketplace includes more than 30 third-party data providers covering demographic, interest, in-market and B2B segments. Third-party data costs are passed through to the client at cost, with no markup.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity and Pricing documents.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Third-party data costs are passed through to the client at cost, with no markup.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "DA-09",
+    "tab": "Data & Audiences",
+    "question": "Describe your contextual targeting capabilities.",
+    "answer": "Contextual targeting is available on display, video and CTV using page-level and content-level categories (IAB Content Taxonomy 3.0) and custom keyword lists.",
+    "confidence": "high",
+    "reason": "Stated directly in the Data and Identity document.",
+    "citations": [
+      {
+        "source": "03_Data_and_Identity.md",
+        "quote": "Contextual targeting is available on display, video and CTV using page-level and content-level categories (IAB Content Taxonomy 3.0) and custom keyword lists.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-01",
+    "tab": "Measurement & Reporting",
+    "question": "How frequently does dashboard reporting refresh?",
+    "answer": "Company X dashboard reporting refreshes every 15 minutes.",
+    "confidence": "high",
+    "reason": "Stated directly in the Measurement and Reporting document.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Dashboard reporting refreshes every 15 minutes.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-02",
+    "tab": "Measurement & Reporting",
+    "question": "Do you provide log-level data? Describe delivery method and frequency.",
+    "answer": "Yes. Through Ledger, clients can receive impression-level log files delivered hourly to Amazon S3 or Google Cloud Storage. Each record includes the media cost, every fee line (platform fee, data cost, SSP fee where disclosed by the SSP) and the supply path used.",
+    "confidence": "high",
+    "reason": "Delivery method and frequency stated directly.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Through **Ledger**, clients can receive impression-level log files delivered hourly to Amazon S3 or Google Cloud Storage.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-03",
+    "tab": "Measurement & Reporting",
+    "question": "Does your log-level data include all SSP fees for every impression?",
+    "answer": "Not in every case. Log-level records include the platform fee, data cost and media cost, and the SSP fee only where the SSP discloses it. Company X cannot state that SSP fees are included for every impression.",
+    "confidence": "high",
+    "reason": "The knowledge base qualifies SSP fees as included only where disclosed by the SSP.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Each record includes the media cost, every fee line (platform fee, data cost, SSP fee where disclosed by the SSP) and the supply path used.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-04",
+    "tab": "Measurement & Reporting",
+    "question": "Do you offer a reporting API? What are its rate limits?",
+    "answer": "Yes. Company X offers a REST Reporting API that supports on-demand and scheduled report requests. The rate limit is 120 requests per minute per client account.",
+    "confidence": "high",
+    "reason": "Stated directly in the Measurement and Reporting document.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Rate limit: 120 requests per minute per client account.",
+        "verified": true
+      },
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "The Reporting API (REST) supports on-demand and scheduled report requests.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-05",
+    "tab": "Measurement & Reporting",
+    "question": "Which attribution models and lookback windows do you support?",
+    "answer": "Company X supports post-click and post-view attribution. Attribution windows are configurable from 1 to 30 days. The default model is last touch, and a position-based model is also available.",
+    "confidence": "high",
+    "reason": "Stated directly in the Measurement and Reporting document.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Attribution windows are configurable from 1 to 30 days",
+        "verified": true
+      },
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Default model is last touch; a position-based model is also available",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-06",
+    "tab": "Measurement & Reporting",
+    "question": "Do you offer incrementality testing? Is there a minimum budget?",
+    "answer": "Yes. Company X runs incrementality tests using a ghost-bid holdout methodology. Testing is available for campaigns with a media budget of $100,000 or more.",
+    "confidence": "high",
+    "reason": "Stated directly, including the minimum budget.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Incrementality testing is available for campaigns with a media budget of $100,000 or more.",
+        "verified": true
+      },
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Company X runs incrementality tests using a ghost-bid holdout methodology.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "MR-07",
+    "tab": "Measurement & Reporting",
+    "question": "Can reports be scheduled and delivered to cloud storage?",
+    "answer": "Yes. Reports can be scheduled daily, weekly or monthly and delivered by email or to a cloud storage bucket.",
+    "confidence": "high",
+    "reason": "Stated directly in the Measurement and Reporting document.",
+    "citations": [
+      {
+        "source": "04_Measurement_and_Reporting.md",
+        "quote": "Reports can be scheduled daily, weekly or monthly and delivered by email or to a cloud storage bucket.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-01",
+    "tab": "Brand Safety & Compliance",
+    "question": "Do you have a current SOC 2 Type II report? State the period covered by your most recent audit.",
+    "answer": "Yes. Company X completed a SOC 2 Type II audit covering January 1 to December 31, 2025, with no exceptions noted. The report is available to prospective clients under NDA. The audit for calendar year 2026 is in progress, with its report expected in Q1 2027.",
+    "confidence": "review",
+    "reason": "Most recent completed audit is CY2025, but the source says the 2026 audit is in progress (report expected Q1 2027), so the reviewer should confirm which period to state; the 2025 past RFP answer cites CY2024, which is older.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Company X completed a SOC 2 Type II audit covering the period January 1 to December 31, 2025, with no exceptions noted.",
+        "verified": true
+      },
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "The audit for calendar year 2026 is in progress. Its report is expected in Q1 2027.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "BP-02",
+    "tab": "Brand Safety & Compliance",
+    "question": "Where is platform data hosted?",
+    "answer": "Company X's platform is hosted on AWS in the United States, in us-east-1 with failover to us-west-2. Data is encrypted in transit (TLS 1.2+) and at rest (AES-256).",
+    "confidence": "high",
+    "reason": "Stated directly in the security summary.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Platform hosted on AWS in the United States (us-east-1, with failover to us-west-2)",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-03",
+    "tab": "Brand Safety & Compliance",
+    "question": "Provide your cyber liability insurance coverage limits.",
+    "answer": "",
+    "confidence": "none",
+    "reason": "The knowledge base contains no information about cyber liability insurance or coverage limits.",
+    "citations": [],
+    "model_confidence": "none"
+  },
+  {
+    "qid": "BP-04",
+    "tab": "Brand Safety & Compliance",
+    "question": "How do you avoid made-for-advertising (MFA) inventory?",
+    "answer": "Made-for-advertising (MFA) sites are excluded by default through a PathScore exclusion list that is updated weekly. Clients can opt out of the default list, and can also apply their own inclusion and exclusion lists at the advertiser or campaign level.",
+    "confidence": "high",
+    "reason": "Stated directly in the security and brand safety summary.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Made-for-advertising (MFA) sites are excluded by default through a PathScore exclusion list that is updated weekly; clients can opt out of the default list",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-05",
+    "tab": "Brand Safety & Compliance",
+    "question": "Describe your pre-bid brand safety and invalid traffic protections, including any fraud certifications.",
+    "answer": "Company X applies pre-bid brand safety and invalid-traffic (IVT) filtering through integrated third-party verification vendors. Company X holds the TAG Certified Against Fraud seal, renewed in 2026.",
+    "confidence": "high",
+    "reason": "Stated directly in the security and brand safety summary.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Pre-bid brand safety and invalid-traffic (IVT) filtering through integrated third-party verification vendors",
+        "verified": true
+      },
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Company X holds the TAG Certified Against Fraud seal, renewed in 2026",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-06",
+    "tab": "Brand Safety & Compliance",
+    "question": "How do you comply with US state privacy laws? Do you honor Global Privacy Control signals?",
+    "answer": "Company X complies with US state privacy laws, including the CCPA as amended by the CPRA. Yes, the platform honors Global Privacy Control (GPC) signals.",
+    "confidence": "high",
+    "reason": "Stated directly in the privacy section.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Company X complies with US state privacy laws, including the CCPA as amended by the CPRA.",
+        "verified": true
+      },
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "The platform honors Global Privacy Control (GPC) signals.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-07",
+    "tab": "Brand Safety & Compliance",
+    "question": "Do you use sensitive data categories (such as health conditions) for targeting?",
+    "answer": "No. Company X does not process sensitive personal data categories for targeting, including health conditions, religion, sexual orientation and precise geolocation of sensitive locations.",
+    "confidence": "high",
+    "reason": "Stated directly in the privacy section.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Company X does not process sensitive personal data categories for targeting (health conditions, religion, sexual orientation, precise geolocation of sensitive locations).",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "BP-08",
+    "tab": "Brand Safety & Compliance",
+    "question": "When was your most recent third-party penetration test?",
+    "answer": "Company X's most recent third-party penetration test was completed in November 2025. Penetration tests are conducted annually by a third party.",
+    "confidence": "high",
+    "reason": "Stated directly in the infrastructure section.",
+    "citations": [
+      {
+        "source": "05_Security_and_Compliance_Summary_2025.md",
+        "quote": "Annual third-party penetration test; the most recent was completed in November 2025",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-01",
+    "tab": "Finance",
+    "question": "Describe your fee structure.",
+    "answer": "Company X charges a platform fee as a percentage of media spend, tiered by each advertiser's annual media spend through Company X: 14% under $5M, 12% from $5M to $15M, and 10% over $15M. Third-party data and third-party verification are passed through at cost. Signal Room is included at no extra platform fee for clients transacting more than $5M per year, and is quoted by our sales team for clients below that level.",
+    "confidence": "high",
+    "reason": "Stated directly in the 2026 pricing document and Product Guide.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "| Under $5M | 14% |",
+        "verified": true
+      },
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Third-party verification: passed through at cost",
+        "verified": true
+      },
+      {
+        "source": "02_Product_Guide_X_Platform.md",
+        "quote": "Signal Room is included at no extra platform fee for clients transacting more than $5M in media per year through Company X.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-02",
+    "tab": "Finance",
+    "question": "Are third-party data and verification costs marked up?",
+    "answer": "No. Third-party data is passed through at cost with no markup, and third-party verification is also passed through at cost.",
+    "confidence": "high",
+    "reason": "Stated directly in the pricing document and data guide.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Third-party data: passed through at cost, no markup",
+        "verified": true
+      },
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Third-party verification: passed through at cost",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-03",
+    "tab": "Finance",
+    "question": "Do you offer rebates or volume incentives to agencies or holding companies?",
+    "answer": "No. Company X does not offer rebates, volume incentives or any other payments to agencies or holding companies.",
+    "confidence": "high",
+    "reason": "Clear statement in the pricing document, consistent with the 2025 approved answer.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Company X does not offer rebates, volume incentives or any other payments to agencies or holding companies.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-04",
+    "tab": "Finance",
+    "question": "Can fee tiers be calculated on aggregated spend across all Holding Group H agencies?",
+    "answer": "Our published fee tiers are set by each advertiser's annual media spend through Company X. The knowledge base does not say whether spend can be aggregated across multiple agencies in a group such as Holding Group H, so we cannot confirm this.",
+    "confidence": "review",
+    "reason": "Pricing doc tiers per advertiser only; aggregation across agencies would be an exception not covered, needs Finance/Sales confirmation.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "The Company X platform fee is a percentage of media spend, tiered by each advertiser's annual media spend through Company X:",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "FI-05",
+    "tab": "Finance",
+    "question": "What is your minimum annual commitment?",
+    "answer": "Company X's minimum annual commitment is $250,000 in media spend per client agreement.",
+    "confidence": "review",
+    "reason": "Conflict: 06_Pricing_and_Commercial_Terms_2026 (Jan 2026) says $250,000, while 07_Master_Services_Agreement_Template_2023 (March 2023) says $300,000; drafted from the newer pricing document.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "The minimum annual commitment is $250,000 in media spend per client agreement.",
+        "verified": true
+      },
+      {
+        "source": "07_Master_Services_Agreement_Template_2023.docx",
+        "quote": "The Client agrees to a minimum annual commitment of $300,000 in media spend through the platform.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "FI-06",
+    "tab": "Finance",
+    "question": "What are your payment terms?",
+    "answer": "Our standard payment terms are net 60 days from invoice date. We have no documented approval to offer net 90, the agency standard.",
+    "confidence": "review",
+    "reason": "Conflict: pricing doc (Jan 2026) says net 60, MSA template (2023) says net 45; net 90 request is an exception not covered by the knowledge base.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Payment terms: net 60 days from invoice date",
+        "verified": true
+      },
+      {
+        "source": "07_Master_Services_Agreement_Template_2023.docx",
+        "quote": "Invoices are payable within 45 days of the invoice date (net 45).",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  },
+  {
+    "qid": "FI-07",
+    "tab": "Finance",
+    "question": "Which billing currencies do you support, and how often do you invoice?",
+    "answer": "Company X bills in USD and CAD. Invoices are issued monthly, per advertiser.",
+    "confidence": "high",
+    "reason": "Stated directly in the pricing document.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Billing currencies: USD and CAD",
+        "verified": true
+      },
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Invoices are issued monthly, per advertiser",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-08",
+    "tab": "Finance",
+    "question": "Whose impression counts are used as the basis for billing?",
+    "answer": "Billing is based on Company X-reported impressions.",
+    "confidence": "high",
+    "reason": "Stated directly in the pricing document.",
+    "citations": [
+      {
+        "source": "06_Pricing_and_Commercial_Terms_2026.md",
+        "quote": "Billing is based on Company X-reported impressions",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "FI-09",
+    "tab": "Finance",
+    "question": "Provide your DUNS number and federal tax ID.",
+    "answer": "",
+    "confidence": "none",
+    "reason": "The knowledge base contains no DUNS number or federal tax ID.",
+    "citations": [],
+    "model_confidence": "none"
+  },
+  {
+    "qid": "SS-01",
+    "tab": "Service & Support",
+    "question": "Describe the account team you would assign to a client of our size.",
+    "answer": "Company X assigns a dedicated account team to clients spending more than $2M per year: a Client Success Manager (strategy, quarterly business reviews), a Solutions Engineer (integrations, API and data onboarding) and a Trading Specialist (campaign setup and optimization support). Clients below $2M per year are supported by a pooled client success team.",
+    "confidence": "high",
+    "reason": "Policy with spend threshold stated directly in the Support and Service Model.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Clients spending more than $2M per year through Company X receive a dedicated account team:",
+        "verified": true
+      },
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Clients below $2M per year are supported by a pooled client success team.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "SS-02",
+    "tab": "Service & Support",
+    "question": "What are your support hours?",
+    "answer": "Standard support is available 8am to 8pm Eastern, Monday to Friday. Critical issues (platform outage, spend not delivering) are covered by a 24/7 on-call line.",
+    "confidence": "high",
+    "reason": "Stated directly and consistent with the past approved answer.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Standard support: 8am to 8pm Eastern, Monday to Friday",
+        "verified": true
+      },
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Critical issues (platform outage, spend not delivering): 24/7 on-call line",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "SS-03",
+    "tab": "Service & Support",
+    "question": "Provide your support SLA response times by priority level.",
+    "answer": "Company X's first-response targets are: P1 (platform outage, campaigns not spending) within 1 hour; P2 (feature not working, reporting delayed) within 4 hours; P3 (question, configuration request) within 1 business day.",
+    "confidence": "high",
+    "reason": "SLA table stated directly in the Support and Service Model.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "| P1 | Platform outage, campaigns not spending | 1 hour |",
+        "verified": true
+      },
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "| P2 | Feature not working, reporting delayed | 4 hours |",
+        "verified": true
+      },
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "| P3 | Question, configuration request | 1 business day |",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "SS-04",
+    "tab": "Service & Support",
+    "question": "What is your platform uptime commitment?",
+    "answer": "Company X's platform uptime commitment is 99.9% monthly.",
+    "confidence": "high",
+    "reason": "Stated directly in the Support and Service Model.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Platform uptime commitment: 99.9% monthly.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "SS-05",
+    "tab": "Service & Support",
+    "question": "Describe your onboarding and training program.",
+    "answer": "New clients complete a 3-session onboarding program over the first 30 days. X Academy offers self-paced courses and a Trader Certification exam, and clients with a dedicated account team receive quarterly business reviews.",
+    "confidence": "high",
+    "reason": "Stated directly in the Support and Service Model.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "New clients complete a 3-session onboarding program over the first 30 days.",
+        "verified": true
+      },
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "X Academy offers self-paced courses and a Trader Certification exam.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "high"
+  },
+  {
+    "qid": "SS-06",
+    "tab": "Service & Support",
+    "question": "Do you provide Spanish-language support staff?",
+    "answer": "",
+    "confidence": "none",
+    "reason": "The knowledge base does not address Spanish-language support staff.",
+    "citations": [],
+    "model_confidence": "none"
+  },
+  {
+    "qid": "SS-07",
+    "tab": "Service & Support",
+    "question": "How does client feedback influence your product roadmap?",
+    "answer": "Clients can submit feature requests through their Client Success Manager, and Company X publishes a quarterly product roadmap briefing for clients. The knowledge base does not describe how requests are prioritized or incorporated into the roadmap.",
+    "confidence": "review",
+    "reason": "The knowledge base covers the feedback channel and roadmap briefing but not how feedback influences roadmap decisions.",
+    "citations": [
+      {
+        "source": "08_Support_and_Service_Model.md",
+        "quote": "Clients can submit feature requests through their Client Success Manager. Company X publishes a quarterly product roadmap briefing for clients.",
+        "verified": true
+      }
+    ],
+    "model_confidence": "review"
+  }
+]

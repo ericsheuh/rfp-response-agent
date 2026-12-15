@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/eval/runs/
+.streamlit/secrets.toml
+google_oauth_client.json
+client_secret*.json
+google_service_account.json
+_to_delete/

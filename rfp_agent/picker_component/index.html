@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Google Picker as a Streamlit component. Opens Google's file picker pre-set to the sheet the
+     user pasted (DocsView.setFileIds). When they click Select, Google grants the app access to that
+     one file under the narrow drive.file permission, and the file id is sent back to Python. -->
+<style>
+  body { margin: 0; font-family: "Source Sans Pro", sans-serif; }
+  button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+           border: 1px solid #ff4b4b; background: #ff4b4b; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  #msg { margin-top: 8px; font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<button id="open" disabled>Choose from Google Drive</button>
+<div id="msg">Loading Google...</div>
+<script>
+  const CLOSED_HEIGHT = 80, OPEN_HEIGHT = 600;
+  let args = null, pickerReady = false;
+
+  function send(type, data) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data || {}), "*");
+  }
+  function setHeight(h) { send("streamlit:setFrameHeight", { height: h }); }
+  function setValue(v) { send("streamlit:setComponentValue", { value: v, dataType: "json" }); }
+  function msg(t) { document.getElementById("msg").textContent = t; }
+
+  function topOrigin() {
+    // The Picker must know the origin of the top-level page when it runs inside frames.
+    const ao = window.location.ancestorOrigins;
+    if (ao && ao.length) return ao[ao.length - 1];
+    try { return new URL(document.referrer).origin; } catch (e) { return window.location.origin; }
+  }
+
+  function openPicker() {
+    if (!pickerReady || !args) return;
+    setHeight(OPEN_HEIGHT);
+    const viewId = args.view === "docs" ? google.picker.ViewId.DOCS : google.picker.ViewId.SPREADSHEETS;
+    const view = new google.picker.DocsView(viewId).setMode(google.picker.DocsViewMode.LIST);
+    if (args.file_id) view.setFileIds(args.file_id);
+    if (args.mime_types) view.setMimeTypes(args.mime_types);
+    if (args.include_folders) view.setIncludeFolders(true).setSelectFolderEnabled(false);
+    const width = Math.max(320, Math.min(1000, document.body.clientWidth - 8));
+    const builder = new google.picker.PickerBuilder();
+    if (args.multi) builder.enableFeature(google.picker.Feature.MULTISELECT_ENABLED);
+    const picker = builder
+      .addView(view)
+      .setOAuthToken(args.token)
+      .setDeveloperKey(args.api_key)
+      .setAppId(args.app_id)
+      .setOrigin(topOrigin())
+      .setSize(width, OPEN_HEIGHT - 40)
+      .setTitle(args.title || "Select the RFP sheet")
+      .setCallback(function (data) {
+        const action = data[google.picker.Response.ACTION];
+        if (action === google.picker.Action.PICKED) {
+          const docs = data[google.picker.Response.DOCUMENTS].map(function (d) {
+            return { id: d[google.picker.Document.ID], name: d[google.picker.Document.NAME],
+                     mimeType: d[google.picker.Document.MIME_TYPE] };
+          });
+          setHeight(CLOSED_HEIGHT);
+          msg(docs.length === 1 ? "Selected " + docs[0].name + "." : "Selected " + docs.length + " files.");
+          setValue({ id: docs[0].id, name: docs[0].name, files: docs, at: Date.now() });
+        } else if (action === google.picker.Action.CANCEL) {
+          setHeight(CLOSED_HEIGHT);
+          msg("Cancelled. Click the button to try again.");
+        }
+      })
+      .build();
+    picker.setVisible(true);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "streamlit:render") return;
+    args = event.data.args;
+    if (args.label) document.getElementById("open").textContent = args.label;
+    if (pickerReady) msg(args.hint || "");
+  });
+
+  document.getElementById("open").addEventListener("click", openPicker);
+
+  const s = document.createElement("script");
+  s.src = "https://apis.google.com/js/api.js";
+  s.onload = function () {
+    gapi.load("picker", function () {
+      pickerReady = true;
+      document.getElementById("open").disabled = false;
+      msg((args && args.hint) || "");
+    });
+  };
+  s.onerror = function () { msg("Couldn't load Google's file picker. Check your connection or ad blocker."); };
+  document.head.appendChild(s);
+
+  send("streamlit:componentReady", { apiVersion: 1 });
+  setHeight(CLOSED_HEIGHT);
+</script>
+</body>
+</html>
