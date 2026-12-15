@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import sys
 import time
 from datetime import date, datetime
@@ -122,6 +123,38 @@ def go(n: int):
 
 
 # ------------------------------------------------------------------ Google sign-in (only when a Google option is used)
+# Sign-in opens in a new tab, which Streamlit treats as a new session. Uploaded files are held here in
+# server memory, keyed by a random token carried through Google's signed state, so the new tab can pick
+# them up. Each entry is removed when it's picked up, or after STASH_MINUTES if sign-in is abandoned.
+STASH_KEYS = ("rfp_upload", "kb_uploads")
+STASH_MINUTES = 30
+
+
+@st.cache_resource
+def _upload_stash() -> dict:
+    return {}
+
+
+def stash_uploads() -> str:
+    """Saves this session's uploads for the sign-in tab and returns the token, or "" if there's nothing."""
+    store, now = _upload_stash(), time.time()
+    for k in [k for k, (t, _) in store.items() if now - t > STASH_MINUTES * 60]:
+        store.pop(k, None)
+    data = {k: ss[k] for k in STASH_KEYS if ss.get(k)}
+    if not data:
+        return ""
+    token = ss.setdefault("stash_token", secrets.token_urlsafe(12))
+    store[token] = (now, data)
+    return token
+
+
+def restore_uploads(token: str) -> None:
+    entry = _upload_stash().pop(token, None)
+    if entry and time.time() - entry[0] <= STASH_MINUTES * 60:
+        for k, v in entry[1].items():
+            ss[k] = v
+
+
 oauth_cfg = load_client_config(_secrets())
 params = st.query_params
 if oauth_cfg and "code" in params and "state" in params:
@@ -135,6 +168,8 @@ if oauth_cfg and "code" in params and "state" in params:
             ss.kb_sel = restore["kb"]
         if restore.get("step", "").isdigit():
             ss.step = int(restore["step"])
+        if restore.get("stash"):
+            restore_uploads(restore["stash"])
     except Exception as e:
         ss.signin_error = str(e) if isinstance(e, ValueError) else f"Google sign-in failed: {e}"
     st.query_params.clear()
@@ -148,6 +183,9 @@ PICKER_KEY = picker_api_key(_secrets())
 def signin_link(note: str):
     """Sign in with Google link that brings the user back to the same step and options."""
     extra = f"rfp={ss.rfp_sel}|kb={ss.kb_sel}|step={ss.step}"
+    token = stash_uploads()
+    if token:
+        extra += f"|stash={token}"
     # A new tab: Google's page refuses to load inside a frame, and Streamlit Cloud's frame may not
     # navigate the whole window. After sign-in Google returns to the app in that tab, same step and options.
     st.markdown(f'<a href="{authorization_url(oauth_cfg, extra)}" target="_blank" rel="opener"><b>Sign in with '
@@ -264,8 +302,9 @@ with st.expander("About this demo", expanded=not ss.get("about_seen", False)):
                "tech platform (DSP) bidding for its business. Company X uses the agent to answer it.")
     st.caption("**How data is handled:** files you add are sent to Anthropic's API to draft answers. Anthropic "
                "doesn't train its models on API data and deletes it within 30 days. This app keeps nothing after "
-               "you close the page, and its Google access covers only files you pick or files it creates. The "
-               "sample data is fictional.")
+               "you close the page, apart from holding your uploads for up to 30 minutes while you sign in to "
+               "Google. Its Google access covers only files you pick or files it creates. The sample data is "
+               "fictional.")
 
 st.markdown(
     "<div class='y2k-status'>"

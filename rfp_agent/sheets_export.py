@@ -88,6 +88,8 @@ def _cell_data(cell, allow_formula: bool) -> dict:
         font_rgb = cell.font.color.rgb if cell.font.color is not None and cell.font.color.type == "rgb" else None
         if font_rgb and font_rgb[-6:].upper() != "000000":
             text_fmt["foregroundColor"] = _color(font_rgb)
+        if cell.font.underline:
+            text_fmt["underline"] = True
     if text_fmt:
         fmt["textFormat"] = text_fmt
     if cell.fill is not None and cell.fill.fill_type == "solid":
@@ -97,6 +99,8 @@ def _cell_data(cell, allow_formula: bool) -> dict:
     data["userEnteredFormat"] = fmt
     if cell.comment is not None:
         data["note"] = cell.comment.text
+    if cell.hyperlink is not None and cell.hyperlink.location and v is not None:
+        data["_link"] = cell.hyperlink.location  # resolved to a HYPERLINK formula once tab ids are known
     return data
 
 
@@ -120,6 +124,10 @@ def _sheet_spec(ws) -> dict:
     for dv in ws.data_validations.dataValidation:
         for rng in dv.sqref.ranges:
             status_range = (rng.min_row - 1, rng.max_row, rng.min_col - 1, rng.max_col)
+    if is_tracker:  # the two notes at the top run across the row instead of wrapping in column A
+        for r in rows[:2]:
+            if r["values"]:
+                r["values"][0]["userEnteredFormat"]["wrapStrategy"] = "OVERFLOW_CELL"
     return {"title": ws.title, "rows": rows, "n_rows": max_row, "n_cols": max_col,
             "widths": widths, "frozen": frozen, "status_range": status_range}
 
@@ -129,11 +137,39 @@ def build_specs(working_copy_xlsx: bytes) -> list[dict]:
     return [_sheet_spec(ws) for ws in wb.worksheets]
 
 
-def _content_requests(spec: dict, sheet_id: int) -> list[dict]:
+def _parse_location(location: str):
+    """'Tab name'!C5 -> ("Tab name", "C5")."""
+    tab, _, ref = location.rpartition("!")
+    if tab.startswith("'") and tab.endswith("'"):
+        tab = tab[1:-1].replace("''", "'")
+    return tab, ref
+
+
+def _resolve_links(rows: list, tab_ids: dict) -> list:
+    """Turns in-workbook links into Google Sheets HYPERLINK formulas that jump to the cell."""
+    out = []
+    for row in rows:
+        values = []
+        for cell in row["values"]:
+            cell = dict(cell)
+            location = cell.pop("_link", None)
+            if location:
+                tab, ref = _parse_location(location)
+                text = (cell.get("userEnteredValue") or {}).get("stringValue")
+                if tab in tab_ids and text is not None:
+                    label = text.replace('"', '""')
+                    cell["userEnteredValue"] = {
+                        "formulaValue": f'=HYPERLINK("#gid={tab_ids[tab]}&range={ref}","{label}")'}
+            values.append(cell)
+        out.append({"values": values})
+    return out
+
+
+def _content_requests(spec: dict, sheet_id: int, tab_ids: dict | None = None) -> list[dict]:
     reqs = [{
         "updateCells": {
             "start": {"sheetId": sheet_id, "rowIndex": 0, "columnIndex": 0},
-            "rows": spec["rows"],
+            "rows": _resolve_links(spec["rows"], tab_ids or {}),
             "fields": "userEnteredValue,userEnteredFormat,note",
         }
     }]
@@ -181,9 +217,10 @@ def write_to_sheet(spreadsheet, working_copy_xlsx: bytes) -> str:
     ]})
     ids = [r["addSheet"]["properties"]["sheetId"] for r in resp["replies"]]
 
+    tab_ids = {s["title"]: sid for s, sid in zip(specs, ids)}
     content = []
     for spec, sid in zip(specs, ids):
-        content += _content_requests(spec, sid)
+        content += _content_requests(spec, sid, tab_ids)
     content.append({"deleteSheet": {"sheetId": tmp_id}})
     spreadsheet.batch_update({"requests": content})
     return spreadsheet.url
@@ -288,7 +325,7 @@ def fill_in_place(creds, file_id: str, sheet_ids: dict, questions, answers, stat
         resp = sh.batch_update({"requests": reqs})
         tracker_id = resp["replies"][-1]["addSheet"]["properties"]["sheetId"]
 
-        content = _content_requests(spec, tracker_id)
+        content = _content_requests(spec, tracker_id, sheet_ids)
         content += _source_column_requests(sh, sheet_ids, questions, by_qid)
         for q in questions:
             a = by_qid.get(q.qid)

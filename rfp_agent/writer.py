@@ -16,6 +16,8 @@ from openpyxl.comments import Comment
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.hyperlink import Hyperlink
 
 from .workflow import APPROVED, DRAFT, NEEDS_INPUT, OPEN, STATUSES
 from copy import copy
@@ -111,6 +113,14 @@ def write_client_copy(rfp_bytes: bytes, questions, answers, edits: dict | None =
     return out.getvalue()
 
 
+LINK_FONT = Font(color="0563C1", underline="single")
+
+
+def cell_location(tab: str, row: int, col: int) -> str:
+    """An in-workbook link target such as 'Company Overview'!C5."""
+    return "'" + tab.replace("'", "''") + f"'!{get_column_letter(col)}{row}"
+
+
 def add_tracker(wb, questions, answers, statuses: dict, owners: dict):
     """Adds the Review Tracker tab at the front of a workbook."""
     by_qid = {a.qid: a for a in answers}
@@ -139,6 +149,10 @@ def add_tracker(wb, questions, answers, statuses: dict, owners: dict):
         ws.append([q.tab, q.qid, q.question, owners.get(q.tab, "Unassigned"),
                    statuses.get(q.qid, NEEDS_INPUT), a.reason if a else "",
                    *(source_values(a) if a else ("", "")), None, None])
+        # The ID jumps straight to the question's response cell on its own tab
+        id_cell = ws.cell(row=ws.max_row, column=2)
+        id_cell.hyperlink = Hyperlink(ref=id_cell.coordinate, location=cell_location(q.tab, q.row, q.response_col))
+        id_cell.font = LINK_FONT
     for row in ws.iter_rows(min_row=first, max_row=last):
         for cell in row:
             cell.alignment = WRAP
