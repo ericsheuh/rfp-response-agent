@@ -298,7 +298,7 @@ def start_over():
 
 if not creds and (ss.step > 1 or ss.get("run")):
     with h2.container(key="startover_box"):
-        st.button("Start over", key="startover", on_click=start_over)
+        st.button("Reset", key="startover", on_click=start_over)
 if creds:
     with h2.container(border=True, key="win_account"):
         st.caption(f"Signed in to Google as **{ss.get('google_email') or 'your account'}**")
@@ -308,7 +308,7 @@ if creds:
                 ss.pop(k, None)
             st.rerun()
         if ss.step > 1 or ss.get("run"):
-            b_reset.button("Start over", key="startover", on_click=start_over)
+            b_reset.button("Reset", key="startover", on_click=start_over)
 if ss.get("signin_error"):
     st.error(ss.pop("signin_error"))
 
