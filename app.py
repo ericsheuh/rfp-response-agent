@@ -8,6 +8,7 @@ Run locally:  streamlit run app.py
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import secrets
@@ -284,7 +285,7 @@ ss.max_step = max(ss.get("max_step", 1), ss.step)
 
 # ------------------------------------------------------------------ header
 st.title("RFP Response Agent")
-h1, h2 = st.columns([3, 1])
+h1, h2 = st.columns([1.85, 1], vertical_alignment="center")
 h1.caption("Tired of chasing teams to fill out RFPs? This agent does the heavy lifting before you "
            "loop in a single stakeholder.")
 
@@ -296,19 +297,20 @@ def start_over():
         del ss[k]
 
 
-if not creds and (ss.step > 1 or ss.get("run")):
-    with h2.container(key="startover_box"):
+def sign_out():
+    for k in ("google_creds", "google_email", "picked_sheet", "kb_drive_files", "sheet_cache"):
+        ss.pop(k, None)
+
+
+# One compact line at the right of the tagline, so nothing below moves when you sign in or out
+with h2.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center", key="account_bar"):
+    if creds:
+        email = html.escape(ss.get("google_email") or "your Google account")  # plain text, not a mailto link
+        st.markdown(f"<span class='account-line'>Signed in as <b>{email}</b></span>", unsafe_allow_html=True,
+                    width="content")
+        st.button("Sign out", key="signout", on_click=sign_out)
+    if ss.step > 1 or ss.get("run"):
         st.button("Reset", key="startover", on_click=start_over)
-if creds:
-    with h2.container(border=True, key="win_account"):
-        st.caption(f"Signed in to Google as **{ss.get('google_email') or 'your account'}**")
-        b_out, b_reset = st.columns(2)
-        if b_out.button("Sign out", key="signout"):
-            for k in ("google_creds", "google_email", "picked_sheet", "kb_drive_files", "sheet_cache"):
-                ss.pop(k, None)
-            st.rerun()
-        if ss.step > 1 or ss.get("run"):
-            b_reset.button("Reset", key="startover", on_click=start_over)
 if ss.get("signin_error"):
     st.error(ss.pop("signin_error"))
 
