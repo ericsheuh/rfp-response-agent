@@ -124,7 +124,7 @@ def go(n: int):
 
 
 # ------------------------------------------------------------------ Google sign-in (only when a Google option is used)
-# Sign-in opens in a new tab, which Streamlit treats as a new session. Uploaded files are held here in
+# Fallback sign-in opens a new tab, which Streamlit treats as a new session. Uploaded files are held here in
 # server memory, keyed by a random token carried through Google's signed state, so the new tab can pick
 # them up. Each entry is removed when it's picked up, or after STASH_MINUTES if sign-in is abandoned.
 STASH_KEYS = ("rfp_upload", "kb_uploads")
@@ -149,6 +149,24 @@ def stash_uploads() -> str:
     return token
 
 
+# Popup sign-in: the popup is a separate Streamlit session. When it gets the user's Google credentials it
+# leaves them here under a one-time token, and the window that opened it (which polls every 2 seconds)
+# picks them up. Entries live for SIGNIN_MINUTES at most.
+SIGNIN_MINUTES = 15
+
+
+@st.cache_resource
+def _signin_handoff() -> dict:
+    return {"waiting": {}, "done": {}}
+
+
+def _prune_handoff(store: dict) -> None:
+    cutoff = time.time() - SIGNIN_MINUTES * 60
+    for bucket in ("waiting", "done"):
+        for k in [k for k, v in store[bucket].items() if (v if bucket == "waiting" else v[0]) < cutoff]:
+            store[bucket].pop(k, None)
+
+
 def restore_uploads(token: str) -> None:
     entry = _upload_stash().pop(token, None)
     if entry and time.time() - entry[0] <= STASH_MINUTES * 60:
@@ -161,8 +179,23 @@ params = st.query_params
 if oauth_cfg and "code" in params and "state" in params:
     try:
         c, extra = exchange_code(oauth_cfg, params["code"], params["state"])
-        ss.google_creds, ss.google_email = c, user_email(c)
         restore = dict(part.split("=", 1) for part in extra.split("|") if "=" in part)
+        store = _signin_handoff()
+        _prune_handoff(store)
+        if store["waiting"].pop(restore.get("popup", ""), None):
+            # The window that opened this popup is still waiting: hand the sign-in over and close
+            store["done"][restore["popup"]] = (time.time(), c, user_email(c))
+            _upload_stash().pop(restore.get("stash", ""), None)  # the opening window still has its uploads
+            st.query_params.clear()
+            st.markdown("<style>.stApp [data-testid='stMainBlockContainer']{max-width:420px}</style>",
+                        unsafe_allow_html=True)
+            st.title("Signed in")
+            st.write("You're signed in to Google. This window will close, and the RFP Response Agent picks up "
+                     "where you left off.")
+            st.caption("If this window stays open, you can close it.")
+            components.html("<script>setTimeout(function(){window.top.close()},900)</script>", height=0)
+            st.stop()
+        ss.google_creds, ss.google_email = c, user_email(c)
         if restore.get("rfp") in RFP_OPTIONS:
             ss.rfp_sel = restore["rfp"]
         if restore.get("kb") in KB_OPTIONS:
@@ -181,17 +214,61 @@ creds = ss.get("google_creds")
 PICKER_KEY = picker_api_key(_secrets())
 
 
+@st.fragment(run_every=2)
+def _await_signin(token: str) -> None:
+    """Checks every 2 seconds whether the sign-in popup has finished, then signs this window in."""
+    store = _signin_handoff()
+    got = store["done"].pop(token, None)
+    if got:
+        store["waiting"].pop(token, None)
+        ss.google_creds, ss.google_email = got[1], got[2]
+        ss.pop("signin_token", None)
+        st.rerun(scope="app")
+
+
+POPUP_BUTTON = """
+<style>
+  body {{ margin: 0; font-family: Tahoma, Verdana, Geneva, sans-serif; }}
+  button {{ font: 700 13px Tahoma, Verdana, Geneva, sans-serif; color: #0a2a8a; cursor: pointer;
+           background: linear-gradient(180deg, #ffffff 0%, #e3eafb 100%); border: 1px solid #0a2a8a;
+           border-radius: 4px; box-shadow: 1px 1px 0 #7a8fd4; min-height: 30px; padding: 2px 14px; }}
+  button:hover {{ background: #dfe7fb; }}
+  span {{ font-size: 12px; color: #8a2a00; margin-left: 8px; }}
+</style>
+<button id="go">Sign in with Google</button><span id="msg"></span>
+<script>
+  document.getElementById("go").onclick = function () {{
+    var w = 500, h = 650;
+    var left = (screen.availWidth - w) / 2, top = (screen.availHeight - h) / 2;
+    var win = window.open({url}, "rfp_agent_google_signin",
+                          "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
+    document.getElementById("msg").textContent = win ? "" :
+      "Your browser blocked the popup. Use the new-tab link below.";
+  }};
+</script>
+"""
+
+
 def signin_link(note: str):
-    """Sign in with Google link that brings the user back to the same step and options."""
-    extra = f"rfp={ss.rfp_sel}|kb={ss.kb_sel}|step={ss.step}"
-    token = stash_uploads()
-    if token:
-        extra += f"|stash={token}"
-    # A new tab: Google's page refuses to load inside a frame, and Streamlit Cloud's frame may not
-    # navigate the whole window. After sign-in Google returns to the app in that tab, same step and options.
-    st.markdown(f'<a href="{authorization_url(oauth_cfg, extra)}" target="_blank" rel="opener"><b>Sign in with '
-                'Google</b></a> <span style="font-size:0.85em">(opens in a new tab)</span>', unsafe_allow_html=True)
+    """Sign in with Google in a small popup. This window waits and picks up the sign-in when it's done,
+    staying on the same step with everything as it was. A new-tab link is the fallback if popups are
+    blocked; that path brings the user back to the same step and options in the new tab."""
+    store = _signin_handoff()
+    _prune_handoff(store)
+    token = ss.setdefault("signin_token", secrets.token_urlsafe(16))
+    store["waiting"][token] = time.time()
+    extra = f"rfp={ss.rfp_sel}|kb={ss.kb_sel}|step={ss.step}|popup={token}"
+    stash = stash_uploads()
+    if stash:
+        extra += f"|stash={stash}"
+    url = authorization_url(oauth_cfg, extra)
+    components.html(POPUP_BUTTON.format(url=json.dumps(url)), height=36)
+    # Google's page refuses to load inside a frame, and Streamlit Cloud's frame may not navigate the whole
+    # window, so the fallback opens a new tab
+    st.markdown(f'<span style="font-size:12px">Popup blocked? <a href="{html.escape(url)}" target="_blank" '
+                'rel="opener">Open sign-in in a new tab</a></span>', unsafe_allow_html=True)
     st.caption(note)
+    _await_signin(token)
 
 
 def fresh_token(c) -> str:
@@ -208,8 +285,8 @@ def google_ready(what: str) -> bool:
         st.info("Google Drive isn't set up for this copy of the app. See the README.")
         return False
     if not creds:
-        signin_link(f"Sign in so the agent can {what}. It can only access the files you select. "
-                    "Signing in reloads the page, so files you've uploaded may need to be added again.")
+        signin_link(f"Sign in so the agent can {what}. It can only access the files you select, and "
+                    "everything you've added here stays put while you sign in.")
         return False
     return True
 

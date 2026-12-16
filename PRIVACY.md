@@ -21,7 +21,7 @@ RFP Response Agent is a portfolio demo built by Eric Shia. It drafts answers to 
 
 ## What's stored
 
-Nothing long term. Uploaded files, drafted answers and your Google sign-in live only in your browser session and are discarded when you close the page or sign out. The one exception: Google sign-in opens in a new tab, so your uploaded files are held in the app's memory for up to 30 minutes until that tab picks them up, then removed. The app has no database and keeps no logs of your content. Sheets the app creates stay in your own Google Drive, under your control.
+Nothing long term. Uploaded files, drafted answers and your Google sign-in live only in your browser session and are discarded when you close the page or sign out. Two short exceptions, both in the app's memory only: Google sign-in happens in a popup, so your sign-in is held for a few seconds until the window that opened the popup picks it up (at most 15 minutes if it never does); and if you use the new-tab fallback instead, your uploaded files are held for up to 30 minutes until that tab picks them up. Both are removed as soon as they're picked up. The app has no database and keeps no logs of your content. Sheets the app creates stay in your own Google Drive, under your control.
 
 ## What isn't done
 
