@@ -14,7 +14,7 @@ The sample scenario: **Agency A**, a media agency, sends a multi-tab RFP to **Co
    - **Length limits.** Limits such as "max 500 characters" or a "Word limit" column are passed to Claude, and an answer that still runs over gets a note on its cell. Nothing is blocked.
    - **Failures stay contained.** If one tab's request fails, the other tabs finish; that tab's rows are left blank with a note, and **Retry** on Results drafts just those rows again.
    - **Size check.** The whole knowledge base goes into each request, so the app stops early with a clear message above about 170 pages of text.
-5. **Triage.** Each row becomes an Open question (nothing in the knowledge base), Needs input (a gap or conflict to resolve) or Draft: verify. Nothing is approved automatically.
+5. **Triage.** Each row becomes an Open question (nothing in the knowledge base), Needs input (a gap or conflict to resolve) or Ready to verify. Nothing is approved automatically.
 6. **Deliver.** The app creates a Google Sheet in your Drive with every tab filled in, rows shaded by status, the agent's notes on each answer (with the exact passage quoted), **Source** and **Source section** columns beside each tab's answers (the document, then the section, sheet and row, or page it came from), and a Review Tracker tab where each tab owner marks rows Approved. It also offers an .xlsx download and a paste-ready handoff message per tab.
 
 ## Setup

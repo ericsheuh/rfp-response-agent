@@ -260,22 +260,55 @@ def current_kb():
     return None
 
 
+def inputs_signature(src, kb_) -> str:
+    """What a draft was made from. If the RFP or knowledge base changes, the last run is out of date."""
+    if not src or not kb_:
+        return ""
+    rfp_part = src.get("id") or f"{src['name']}:{len(src.get('bytes') or b'')}"
+    docs = kb_.get("docs") or []
+    kb_part = (kb_["label"] + "|" + ",".join(f"{d.name}:{len(d.text)}" for d in docs)
+               + ",".join(f["id"] for f in kb_.get("drive_files") or []))
+    return f"{rfp_part}||{kb_part}"
+
+
 rfp_src, rfp_parsed = current_rfp()
 kb = current_kb()
 run = ss.get("run")
+# A run drafted from a different RFP or knowledge base stays in memory (switching back brings it back)
+# but isn't shown as the current result
+stale = bool(run) and run.get("inputs") != inputs_signature(rfp_src, kb)
+if stale:
+    run = None
+# 3. a step counts as done only once it's been reached, so the default sample isn't pre-checked
+ss.max_step = max(ss.get("max_step", 1), ss.step)
 
 # ------------------------------------------------------------------ header
 st.title("RFP Response Agent")
 h1, h2 = st.columns([3, 1])
 h1.caption("Tired of chasing teams to fill out RFPs? This agent does the heavy lifting before you "
            "loop in a single stakeholder.")
+
+
+def start_over():
+    """Back to step 1 with the defaults. Keeps the Google sign-in."""
+    keep = {"google_creds", "google_email", "about_seen"}
+    for k in [k for k in ss.keys() if k not in keep]:
+        del ss[k]
+
+
+if not creds and (ss.step > 1 or ss.get("run")):
+    with h2.container(key="startover_box"):
+        st.button("Start over", key="startover", on_click=start_over)
 if creds:
     with h2.container(border=True, key="win_account"):
         st.caption(f"Signed in to Google as **{ss.get('google_email') or 'your account'}**")
-        if st.button("Sign out", key="signout"):
+        b_out, b_reset = st.columns(2)
+        if b_out.button("Sign out", key="signout"):
             for k in ("google_creds", "google_email", "picked_sheet", "kb_drive_files", "sheet_cache"):
                 ss.pop(k, None)
             st.rerun()
+        if ss.step > 1 or ss.get("run"):
+            b_reset.button("Start over", key="startover", on_click=start_over)
 if ss.get("signin_error"):
     st.error(ss.pop("signin_error"))
 
@@ -565,7 +598,8 @@ def step_3():
                        "already_answered": len(rfp_parsed.already_answered), "skipped": rfp_parsed.skipped_tabs,
                        "sample": bool(rfp_src.get("sample") and kb.get("sample")),
                        "mode": "Claude live" if live else "Demo Replay", "at": datetime.now().strftime("%I:%M %p").lstrip("0"),
-                       "seconds": round(time.monotonic() - started) if live else None}
+                       "seconds": round(time.monotonic() - started) if live else None,
+                       "inputs": inputs_signature(rfp_src, kb)}
             write_outputs(new_run)
             box.update(label="Done", state="complete", expanded=False)
         ss.run = new_run
@@ -575,7 +609,8 @@ def step_3():
 # ------------------------------------------------------------------ step 4: results
 def step_4():
     if not run:
-        st.info("Nothing drafted yet.")
+        st.info("The RFP or knowledge base changed since the last draft, so those results are out of date. "
+                "Draft again to see new results." if stale else "Nothing drafted yet.")
         nav(3, next_label="Go to Draft Responses")
         return
 
@@ -624,12 +659,6 @@ def step_4():
     elif run.get("xlsx_url") and run.get("sheet_url"):
         dl.link_button("Download .xlsx", run["xlsx_url"])
 
-    if run.get("sheet_url") or sample_sheet:
-        sheet_id = run["sheet_url"].split("/d/")[1].split("/")[0] if run.get("sheet_url") else SAMPLE_SHEET_ID
-        components.iframe(f"https://docs.google.com/spreadsheets/d/{sheet_id}/preview", height=640, scrolling=True)
-        st.caption("If the sheet doesn't show here, your browser is blocking embedded Google content. "
-                   "Use Open in Google Sheets instead.")
-
     # What the proposal manager scans before sharing the sheet
     st.markdown("#### Needs your team")
     st.caption("Open questions and drafts with a gap or conflict, by tab and owning team. Everything else is a "
@@ -648,11 +677,18 @@ def step_4():
     if not any_flag:
         st.caption("Nothing flagged. Every answer is a draft ready to verify.")
 
+    if run.get("sheet_url") or sample_sheet:
+        st.markdown("#### Your sheet")
+        sheet_id = run["sheet_url"].split("/d/")[1].split("/")[0] if run.get("sheet_url") else SAMPLE_SHEET_ID
+        components.iframe(f"https://docs.google.com/spreadsheets/d/{sheet_id}/preview", height=520, scrolling=True)
+        st.caption("If the sheet doesn't show here, your browser is blocking embedded Google content. "
+                   "Use Open in Google Sheets instead.")
+
     if run.get("sample"):
         st.markdown("#### Accuracy check")
         st.caption("The sample RFP has an answer key: 15 of its 59 questions were written to be risky (conflicting "
                    "documents, out-of-date information, partial answers, or nothing in the knowledge base).")
-        if st.button("Check Accuracy", key="acc"):
+        if st.button("Check accuracy", key="acc"):
             ss.accuracy = accuracy.check(run["answers"], ANSWER_KEY)
         a = ss.get("accuracy")
         if a:
@@ -678,9 +714,13 @@ def summary(n: int):
         return bool(rfp_src), (f"{rfp_src['name']} · {len(rfp_parsed.to_answer)} questions to draft"
                                if rfp_src and rfp_parsed else "Choose the RFP to answer")
     if n == 2:
-        return bool(kb), kb["label"] if kb else "Choose the documents the answers come from"
+        if kb and ss.max_step >= 2:
+            return True, kb["label"]
+        return False, "Choose the documents the answers come from"
     if n == 3:
         return bool(run), (f"Drafted at {run['at']} with {run['mode']}" if run else "Draft every answer with Claude")
+    if stale:
+        return False, "Out of date: the RFP or knowledge base changed, so draft again"
     if run:
         c = progress(run["statuses"])
         return True, f"{filled_pct(run)}% filled by the agent · {c[OPEN] + c[NEEDS_INPUT]} need your team"
@@ -688,7 +728,7 @@ def summary(n: int):
 
 
 def reachable(n: int) -> bool:
-    return {1: True, 2: bool(rfp_src), 3: bool(rfp_src and kb), 4: bool(run)}[n] or n < ss.step
+    return {1: True, 2: bool(rfp_src), 3: bool(rfp_src and kb and ss.max_step >= 2), 4: bool(run)}[n] or n < ss.step
 
 
 BODIES = {1: step_1, 2: step_2, 3: step_3, 4: step_4}

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 OPEN = "Open question"
 NEEDS_INPUT = "Needs input"
-DRAFT = "Draft: verify"
+DRAFT = "Ready to verify"
 APPROVED = "Approved"
 STATUSES = [OPEN, NEEDS_INPUT, DRAFT, APPROVED]
 STATUS_ORDER = {s: i for i, s in enumerate(STATUSES)}

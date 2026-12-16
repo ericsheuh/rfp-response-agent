@@ -253,3 +253,9 @@
 .flow-text { font-size: 12px !important; }
 
 .stApp [class*="st-key-sec_"] h3 { margin-bottom: 6px !important; }
+
+/* The passcode box: sized to a passcode, not the whole window */
+.stApp .st-key-passcode { max-width: 320px; }
+/* Start over sits at the right end of the tagline row */
+.stApp .st-key-startover_box { align-items: flex-end; }
+.stApp :is(.st-key-startover, .st-key-signout) button { min-height: 26px !important; padding: 1px 12px !important; }
