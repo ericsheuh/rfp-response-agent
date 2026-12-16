@@ -32,7 +32,7 @@
   background: #f5f8ff;
   border: 2px solid #0a2a8a; border-radius: 8px 8px 0 0;
   box-shadow: 3px 3px 0 rgba(10, 42, 138, 0.35);
-  margin-top: 2.25rem; max-width: calc(100% - 2.5rem);
+  margin-top: 2.25rem; max-width: min(1120px, calc(100% - 2.5rem)); margin-left: auto; margin-right: auto;
   padding: 0 1.75rem 2rem !important; overflow: hidden;
   flex-shrink: 0;  /* overflow:hidden lets the page squash the window to screen height; keep its full height */
 }
@@ -41,15 +41,15 @@
 .stApp [data-testid="stMainBlockContainer"] h1 {
   background: linear-gradient(180deg, #2a55c9 0%, #0a2a8a 100%);
   color: #ffd700 !important;
-  font-size: 1.3rem !important; line-height: 1.7 !important;
-  padding: 3px 12px !important; margin: 0 -1.75rem 0.8rem !important;
+  font-size: 17px !important; line-height: 26px !important;
+  padding: 3px 10px !important; margin: 0 -1.75rem 0.4rem !important;
   position: relative; border-bottom: 2px solid #ffd700;
 }
 .stApp [data-testid="stMainBlockContainer"] h1 * { color: #ffd700 !important; }
 .stApp [data-testid="stMainBlockContainer"] h1::after {
   content: "_  \25A1  \00D7";
   position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  font-size: 0.9rem; letter-spacing: 3px; color: #ffffff;
+  font-size: 12px; letter-spacing: 3px; color: #ffffff;
 }
 
 /* Buttons: white with a navy edge; the main action is AIM yellow */
@@ -125,10 +125,15 @@
 /* Stacked steps: the open step is a window; the others are one-line rows */
 .stApp [class*="st-key-sec_"] { background: #fff; border: 2px solid #0a2a8a; border-radius: 4px; }
 .stApp [class*="st-key-row_"] { background: #fff; border: 1px solid #7a8fd4; border-radius: 4px;
-  padding: 0.35rem 0.75rem !important; gap: 0 !important; min-height: 3.1rem; justify-content: center; }
-.stApp [class*="st-key-row_"] p { margin: 0; }
+  padding: 5px 12px !important; gap: 0 !important; min-height: 42px; justify-content: center; }
+.stApp [class*="st-key-row_"] p { margin: 0 !important; }
+.stApp [class*="st-key-row_"] [data-testid="stHorizontalBlock"] { align-items: center !important; }
+.stApp [class*="st-key-row_"] :is([data-testid="stColumn"], [data-testid="stMarkdownContainer"]) { margin-bottom: 0 !important; }
+.stApp [class*="st-key-row_"] [data-testid="stColumn"]:last-child [data-testid="stVerticalBlock"] { align-items: flex-end; }
 .stApp [class*="st-key-row_"] span[aria-label="check_circle icon"] { color: #2e7d32 !important; }
-.stApp [class*="st-key-row_"] button { min-height: 2rem; padding: 0.1rem 0.6rem; }
+.stApp [class*="st-key-row_"] button { min-height: 26px !important; padding: 1px 14px !important; }
+/* The open step: a little less padding, and its heading a size down from the web default */
+.stApp [class*="st-key-sec_"] { padding: 12px 16px 16px !important; }
 
 /* The local "Deploy" button and the sidebar aren't part of the app */
 .stApp [data-testid="stAppDeployButton"] { display: none !important; }
@@ -181,3 +186,70 @@
   .flow { flex-direction: column; }
   .flow-arrow { justify-content: center; transform: rotate(90deg); }
 }
+
+/* Invisible blocks (injected styles, the pinned status bar) still take a row of spacing; lift them out
+   of the flow so the title bar sits at the top of the window and sections aren't pushed apart */
+.stApp [data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:only-child),
+.stApp [data-testid="stElementContainer"]:has(.y2k-status) { position: absolute !important; }
+
+/* Wizard bar at the bottom of each step: an etched line above the main action */
+.stApp [class*="st-key-wizfoot_"] { border-top: 1px solid #c5d1ef; padding-top: 12px; margin-top: 4px; }
+
+/* ---------------------------------------------------------------------------
+   Type scale and control sizes, matching the Data Onboarding Agent: one body size (13px), one small
+   size (12px), headings at 20 / 17 / 15px in order. Controls sized to the text, like a desktop
+   messenger window: buttons 30px, bars 30px, fields 32px.
+   --------------------------------------------------------------------------- */
+.stApp :is(p, li, label, td, th, summary, input, textarea, button, a,
+           [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"]) { font-size: 13px !important; }
+.stApp [data-testid="stCaptionContainer"] * { font-size: 13px !important; }
+.stApp :is(code, code *) { font-size: 12px !important; }
+.stApp [data-testid="stWidgetLabel"] :is(p, label) { font-size: 13px !important; }
+.stApp [data-testid="stMainBlockContainer"] :is(h2, h3) { font-size: 20px !important; line-height: 1.3 !important; padding: 2px 0 4px !important; }
+.stApp [data-testid="stMainBlockContainer"] h4 { font-size: 17px !important; line-height: 1.3 !important; }
+.stApp [data-testid="stMainBlockContainer"] h5 { font-size: 15px !important; line-height: 1.3 !important; }
+.stApp [data-testid="stMainBlockContainer"] h6 { font-size: 13px !important; line-height: 1.3 !important; }
+
+/* Buttons and link buttons: 30px tall. Link buttons get the same look as buttons (the main one yellow). */
+.stApp :is(button, a):is([data-testid^="stBaseButton"], [data-testid^="stBaseLinkButton"], [kind="secondary"], [kind="primary"]) {
+  min-height: 30px !important; padding: 2px 14px !important; line-height: 1.2 !important;
+}
+.stApp a[data-testid^="stBaseLinkButton"] {
+  border-radius: 4px !important; text-decoration: none !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e3eafb 100%) !important;
+  border: 1px solid #0a2a8a !important; box-shadow: 1px 1px 0 #7a8fd4 !important;
+}
+.stApp a[data-testid="stBaseLinkButton-primary"] {
+  background: linear-gradient(180deg, #ffe866 0%, #ffcc00 100%) !important; font-weight: 700;
+}
+.stApp a[data-testid^="stBaseLinkButton"]:hover { background: #dfe7fb !important; }
+.stApp a[data-testid="stBaseLinkButton-primary"]:hover { background: #ffe14d !important; }
+.stApp a[data-testid^="stBaseLinkButton"] :is(p, span, div) { color: #0a2a8a !important; }
+.stApp a[data-testid="stBaseLinkButton-primary"] :is(p, span, div) { font-weight: 700 !important; }
+.stApp [data-testid="stDownloadButton"] button { min-height: 30px !important; }
+
+/* Expandable bars: 30px, with a small triangle instead of the rounded icon */
+.stApp [data-testid="stExpander"] summary { padding: 6px 10px !important; min-height: 0 !important; }
+.stApp [data-testid="stExpander"] summary :is([data-testid="stIconMaterial"], [data-testid="stExpanderIcon"], svg) { display: none !important; }
+.stApp [data-testid="stExpander"] summary span:has(> [data-testid="stIconMaterial"])::before {
+  content: "\25B8"; font-size: 12px; line-height: 1; color: #0a2a8a;
+}
+.stApp [data-testid="stExpander"] details[open] > summary span:has(> [data-testid="stIconMaterial"])::before { content: "\25BE"; }
+/* The drafting progress box keeps its spinner and check mark */
+.stApp [data-testid="stExpander"]:has([data-testid="stStatusWidget"]) summary :is([data-testid="stIconMaterial"], svg) { display: inline-block !important; }
+
+/* Fields sized to match the buttons */
+.stApp [data-testid="stTextInputRootElement"] { height: 32px !important; }
+.stApp [data-testid="stTextInputRootElement"] input { padding-top: 4px !important; padding-bottom: 4px !important; }
+
+/* Results numbers: big enough to scan, not billboard size */
+.stApp [data-testid="stMetricValue"], .stApp [data-testid="stMetricValue"] * { font-size: 24px !important; line-height: 1.25 !important; }
+.stApp [data-testid="stMetricLabel"] :is(p, div) { font-size: 12px !important; }
+
+/* Small print */
+.y2k-status { font-size: 12px; }
+.stApp [data-testid="stFileUploaderDropzone"] :is(span, small, div) { font-size: 12px !important; }
+.flow-title { font-size: 13px !important; }
+.flow-text { font-size: 12px !important; }
+
+.stApp [class*="st-key-sec_"] h3 { margin-bottom: 6px !important; }

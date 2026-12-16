@@ -317,9 +317,10 @@ st.markdown(
     "</div>", unsafe_allow_html=True)
 
 def nav(nxt: int, next_label: str = "Continue", ready: bool = True):
-    cols = st.columns([1.2, 1.2, 3])
-    cols[0].button(f"{next_label} →", type="primary", key=f"next_{ss.step}", disabled=not ready, width="stretch",
-                   on_click=set_step, args=(nxt,))
+    """The step's wizard bar: an etched line with the main action under it."""
+    with st.container(key=f"wizfoot_{ss.step}"):
+        st.button(f"{next_label} →", type="primary", key=f"next_{ss.step}", disabled=not ready,
+                  on_click=set_step, args=(nxt,))
 
 
 # ------------------------------------------------------------------ step 1: RFP
@@ -517,8 +518,9 @@ def step_3():
         blocked = kb_too_big(kb["docs"])
         st.warning(blocked)
 
-    cols = st.columns([1.6, 1.2, 2.4])
-    if cols[0].button("Draft Responses →", type="primary", disabled=bool(blocked), width="stretch"):
+    with st.container(key="wizfoot_3"):
+        clicked = st.button("Draft Responses →", type="primary", disabled=bool(blocked))
+    if clicked:
         tab_names = list(dict.fromkeys(q.tab for q in to_answer))
         with st.status("Drafting answers...", expanded=True) as box:
             docs = kb.get("docs")
@@ -602,25 +604,25 @@ def step_4():
         st.caption(f"{n} question{'s' if n != 1 else ''} already had an answer in the sheet and "
                    f"{'were' if n != 1 else 'was'} left as is.")
 
-    b1, b2, _ = st.columns([1.4, 1.4, 2])
+    b1 = b2 = st.container(horizontal=True, gap="small")  # the actions sit side by side, sized to their labels
     sample_sheet = (not run.get("sheet_url") and run.get("sample") and run["mode"] == "Demo Replay"
                     and SAMPLE_SHEET_ID)
     if sample_sheet:
         st.success("Here's the Google Sheet the agent produced for this sample. Sign in to Google before drafting "
                    "and you'd get your own copy in your Drive.")
         b1.link_button("Open in Google Sheets", f"https://docs.google.com/spreadsheets/d/{SAMPLE_SHEET_ID}/edit",
-                       type="primary", width="stretch")
+                       type="primary")
     elif run.get("sheet_url"):
         st.success("Your sheet is ready. Share it with each tab's team to review and approve their section.")
-        b1.link_button("Open in Google Sheets", run["sheet_url"], type="primary", width="stretch")
+        b1.link_button("Open in Google Sheets", run["sheet_url"], type="primary")
     elif run.get("sheet_error"):
         st.error(run["sheet_error"] + (" Your answers are still available as an .xlsx download." if run.get("xlsx") else ""))
     dl = b2 if run.get("sheet_url") or sample_sheet else b1  # sit next to Open in Google Sheets, or first if there's no sheet
     if run.get("xlsx"):
-        dl.download_button("Download .xlsx", data=run["xlsx"], width="stretch", mime=XLSX_MIME,
+        dl.download_button("Download .xlsx", data=run["xlsx"], mime=XLSX_MIME,
                            file_name=f"{Path(run['rfp_name']).stem} - draft responses.xlsx")
     elif run.get("xlsx_url") and run.get("sheet_url"):
-        dl.link_button("Download .xlsx", run["xlsx_url"], width="stretch")
+        dl.link_button("Download .xlsx", run["xlsx_url"])
 
     if run.get("sheet_url") or sample_sheet:
         sheet_id = run["sheet_url"].split("/d/")[1].split("/")[0] if run.get("sheet_url") else SAMPLE_SHEET_ID
@@ -704,5 +706,5 @@ for n, name in STEPS.items():
         mark = ":green[:material/check_circle:]" if done else ":gray[:material/radio_button_unchecked:]"
         left.markdown(f"{mark} **{n}\\. {name}** · {text}" if done else f"{mark} :gray[**{n}\\. {name}** · {text}]")
         if reachable(n):
-            right.button("Change" if n < ss.step and n < 3 else "Open", key=f"open_{n}", width="stretch",
+            right.button("Change" if n < ss.step and n < 3 else "Open", key=f"open_{n}",
                          on_click=set_step, args=(n,))

@@ -1,3 +1,5 @@
 [theme]
 # Always light: the AOL theme is designed for it, and dark mode would leak into widgets
 base = "light"
+# 13px body text, so tables and widgets follow the type scale in theme_aol.css
+baseFontSize = 13
