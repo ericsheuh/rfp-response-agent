@@ -4,6 +4,10 @@ Fills in a multi-tab RFP spreadsheet from a company knowledge base, cites the so
 
 The sample scenario: **Agency A**, a media agency, sends a multi-tab RFP to **Company X**, an ad tech platform (DSP) bidding for its business. Company X uses the agent to answer it from its own documents. All sample data is synthetic.
 
+**Live demo:** [rfp-response-agent.streamlit.app](https://rfp-response-agent.streamlit.app/)
+
+**Built by:** Eric Shia. See my other projects at [ericshia.com](https://ericshia.com).
+
 ## How it works
 
 1. **Sign in with Google**, add the RFP (an .xlsx file, or a Google Sheet chosen from your Drive) and the knowledge base (uploaded files, or files connected from your Drive), and click **Draft Responses**.
